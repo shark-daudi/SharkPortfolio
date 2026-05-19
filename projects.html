@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Shark Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030d1a;
+      --surface: rgba(14, 35, 60, 0.7);
+      --border: rgba(56, 189, 248, 0.2);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.12);
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(56,189,248,0.04) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      padding: 0 2rem; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(3,13,26,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--accent); text-decoration: none; }
+    nav { display: flex; gap: 0.25rem; }
+    nav a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 6px; transition: color 0.2s, background 0.2s; }
+    nav a:hover { color: var(--accent); background: var(--accent-glow); }
+    nav a.active { color: var(--accent); background: var(--accent-glow); }
+
+    main { flex: 1; position: relative; z-index: 1; padding: 5rem 2rem; }
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .page-header { text-align: center; margin-bottom: 4rem; }
+    .page-header h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #e2e8f0, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.8rem;
+    }
+    .page-header p { color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* Project grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      display: flex; flex-direction: column;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.25s; }
+    .project-card:nth-child(3) { animation-delay: 0.4s; }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,189,248,0.4);
+      box-shadow: 0 20px 60px rgba(56,189,248,0.1);
+    }
+
+    /* Image placeholder */
+    .card-image {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .project-card:hover .card-image img { transform: scale(1.05); }
+    .card-image-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+    }
+    .placeholder-1 { background: linear-gradient(135deg, #0c2340, #0e4b6e); }
+    .placeholder-2 { background: linear-gradient(135deg, #0d2b3e, #0a3b52); }
+    .placeholder-3 { background: linear-gradient(135deg, #0a1e36, #133a5a); }
+
+    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      font-size: 0.72rem; font-weight: 600; font-family: 'Syne', sans-serif;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent);
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .card-desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; flex: 1; margin-bottom: 1.2rem; }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--accent); font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; transition: gap 0.2s;
+    }
+    .card-link:hover { gap: 0.7rem; }
+    .card-link::after { content: '→'; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer span { color: var(--accent); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      header { padding: 0 1rem; }
+      nav a { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">🦈 Shark Portfolio</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h2>My Projects</h2>
+        <p>Systems and web apps I've built — creativity meets logic, Shark-style.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="card-image">
+            <img src="assets/images/sharkportfolio.jpg" alt="Shark Portfolio"
+              onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'card-image-placeholder placeholder-1\'>🦈</div>'">
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Tailwind</span>
+            </div>
+            <div class="card-title">Shark Portfolio</div>
+            <p class="card-desc">My personal professional website — ocean-inspired layout showcasing achievements, skills, and coding projects in a modern, clean interface.</p>
+            <a href="#" class="card-link">View Project</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-image">
+            <img src="assets/images/sharkfin.jpg" alt="SharkFin"
+              onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'card-image-placeholder placeholder-2\'>📓</div>'">
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Offline</span>
+              <span class="tag">Reminders</span>
+            </div>
+            <div class="card-title">SharkFin</div>
+            <p class="card-desc">An offline notebook web app where you record daily events and set time reminders. SharkFin alerts you exactly when it's time — no internet needed.</p>
+            <a href="#" class="card-link">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-image">
+            <img src="assets/images/expense_tracker.jpg" alt="Expense Tracker"
+              onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'card-image-placeholder placeholder-3\'>💰</div>'">
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Finance</span>
+            </div>
+            <div class="card-title">Expense Tracker</div>
+            <p class="card-desc">A clean web app for recording daily expenses. Displays each expense with its amount and calculates running totals — keeping your budget in sharp focus.</p>
+            <a href="#" class="card-link">View Code</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Shark Portfolio | Built by <span>Daudi 🦈</span></p>
+  </footer>
+</body>
+</html>
