@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Shark Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #030d1a;
-      --surface: rgba(14, 35, 60, 0.7);
-      --border: rgba(56, 189, 248, 0.2);
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.12);
-      --text: #e2e8f0;
-      --muted: #64748b;
+      --bg: #FFFEF7;
+      --surface: rgba(255, 254, 247, 0.9);
+      --border: rgba(139, 115, 85, 0.2);
+      --accent: #8B7355;
+      --accent-glow: rgba(139, 115, 85, 0.12);
+      --text: #2C2416;
+      --muted: #6B5744;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       background: var(--bg); color: var(--text);
       min-height: 100vh; display: flex; flex-direction: column;
+      line-height: 1.6;
     }
     body::before {
       content: '';
       position: fixed; inset: 0;
-      background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(56,189,248,0.04) 0%, transparent 60%);
+      background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(139,115,85,0.04) 0%, transparent 60%);
       pointer-events: none; z-index: 0;
     }
 
@@ -32,21 +32,21 @@
       position: sticky; top: 0; z-index: 100;
       padding: 0 2rem; height: 68px;
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(3,13,26,0.85); backdrop-filter: blur(20px);
+      background: rgba(255,254,247,0.95); backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
-    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--accent); text-decoration: none; }
+    .logo { font-family: 'Times New Roman', Times, serif; font-weight: 800; font-size: 1.35rem; color: var(--accent); text-decoration: none; }
     nav { display: flex; gap: 0.25rem; }
     nav a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 6px; transition: color 0.2s, background 0.2s; }
     nav a:hover { color: var(--accent); background: var(--accent-glow); }
     nav a.active { color: var(--accent); background: var(--accent-glow); }
 
-    main { flex: 1; position: relative; z-index: 1; padding: 5rem 2rem; }
+    main { flex: 1; position: relative; z-index: 1; padding: 6rem 2rem; }
     .container { max-width: 1040px; margin: 0 auto; }
 
     .page-header { text-align: center; margin-bottom: 4rem; }
     .page-header h2 {
-      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-family: 'Times New Roman', Times, serif; font-weight: 800;
       font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em;
       background: linear-gradient(135deg, #e2e8f0, #38bdf8);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
@@ -77,8 +77,8 @@
     .project-card:nth-child(3) { animation-delay: 0.4s; }
     .project-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(56,189,248,0.4);
-      box-shadow: 0 20px 60px rgba(56,189,248,0.1);
+      border-color: rgba(139,115,85,0.4);
+      box-shadow: 0 20px 60px rgba(139,115,85,0.1);
     }
 
     /* Image placeholder */
@@ -98,20 +98,20 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 3.5rem;
     }
-    .placeholder-1 { background: linear-gradient(135deg, #0c2340, #0e4b6e); }
-    .placeholder-2 { background: linear-gradient(135deg, #0d2b3e, #0a3b52); }
-    .placeholder-3 { background: linear-gradient(135deg, #0a1e36, #133a5a); }
+    .placeholder-1 { background: linear-gradient(135deg, #D4C4B0, #C4B5A0); }
+    .placeholder-2 { background: linear-gradient(135deg, #C9B9A5, #B9A995); }
+    .placeholder-3 { background: linear-gradient(135deg, #BFB0A0, #AFA090); }
 
     .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
     .tag {
-      font-size: 0.72rem; font-weight: 600; font-family: 'Syne', sans-serif;
+      font-size: 0.72rem; font-weight: 600; font-family: 'Times New Roman', Times, serif;
       letter-spacing: 0.05em; text-transform: uppercase;
       padding: 0.2rem 0.6rem; border-radius: 4px;
       background: var(--accent-glow); border: 1px solid var(--border); color: var(--accent);
     }
     .card-title {
-      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem;
+      font-family: 'Times New Roman', Times, serif; font-weight: 700; font-size: 1.15rem;
       color: var(--text); margin-bottom: 0.6rem;
     }
     .card-desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; flex: 1; margin-bottom: 1.2rem; }
